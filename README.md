@@ -146,4 +146,4 @@ When quoting a figure, cite the publisher, the snapshot date and the source page
 
 ## License
 
-Unless otherwise noted, the contents of this repository are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See `LICENSE` for the full legal text. Under this license you may share and adapt the data for any purpose, provided you give appropriate credit, link to the license, and indicate whether changes were made.
+Unless otherwise noted, the contents of this repository are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See `LICENSE` for the license notice and the link to the full legal code. Under this license you may share and adapt the data for any purpose, provided you give appropriate credit, link to the license, and indicate whether changes were made.
