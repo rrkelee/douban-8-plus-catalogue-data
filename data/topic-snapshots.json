@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0",
+  "dataset": "douban-8-plus-catalogue-data",
+  "description": "Dated aggregate snapshots of public catalogue statistics published by db8plus, an independent English-language catalogue of films, TV series, variety shows and anime rated 8.0 or higher on Douban. Aggregate counts only; no title-level export and no playback links.",
+  "publisher": {
+    "name": "db8plus",
+    "homepage": "https://www.db8plus.com/",
+    "methodology_url": "https://www.db8plus.com/about.html"
+  },
+  "rating": {
+    "field": "Douban raw score (v_douban)",
+    "scale": "0-10",
+    "inclusion_threshold": 8.0,
+    "rounding": "none",
+    "adjustment": "none"
+  },
+  "generated_at": "2026-12-20",
+  "snapshots": [
+    {
+      "id": "catalogue-overview-2026-12-20",
+      "topic": "catalogue_overview",
+      "title": "Catalogue overview",
+      "snapshot_date": "2026-12-20",
+      "source_url": "https://www.db8plus.com/llms.txt",
+      "unit": "titles",
+      "metrics": {
+        "titles_total": 11481,
+        "films_total": 3263,
+        "tv_series_total": 4503,
+        "variety_shows_total": 527,
+        "anime_total": 3188,
+        "titles_rated_9plus_total": 2527,
+        "anime_rated_9plus": 891,
+        "tv_series_rated_9plus": 1085,
+        "titles_released_2026": 242,
+        "titles_released_2026_rated_9plus": 28
+      },
+      "checks": [
+        {
+          "id": "category_mix",
+          "kind": "sum_equals",
+          "sum_of": [
+            "films_total",
+            "tv_series_total",
+            "variety_shows_total",
+            "anime_total"
+          ],
+          "equals": "titles_total"
+        }
+      ],
+      "notes": [
+        "Active records only (v_recycled = 0); read-only query of the site database on 2026-12-20 05:45 GMT+8.",
+        "Category ids: films tid 5-16, TV series tid 17-25, variety shows tid 3, anime tid 4.",
+        "The all-site 9.0+ count (2,527) is not split by category in this snapshot. Film-category 9.0+ figures come from the 2026-12-10 snapshot and must not be combined with it.",
+        "2026 release-year counts are a candidate list for editorial use, not a ranking."
+      ]
+    },
+    {
+      "id": "film-category-9plus-2026-12-10",
+      "topic": "film_category_9plus",
+      "title": "Film category and 9.0+ snapshot",
+      "snapshot_date": "2026-12-10",
+      "source_url": "https://www.db8plus.com/lists/douban-9-movies/",
+      "unit": "titles",
+      "metrics": {
+        "site_titles_total": 11470,
+        "film_category_total": 3259,
+        "film_band_9_5_to_9_9": 70,
+        "film_band_9_0_to_9_4": 322,
+        "film_band_8_5_to_8_9": 896,
+        "film_band_8_0_to_8_4": 1971,
+        "film_category_rated_9plus": 392,
+        "film_category_rated_9plus_documentary": 197,
+        "film_category_rated_9plus_other": 195,
+        "site_rated_9plus_total": 2525
+      },
+      "checks": [
+        {
+          "id": "film_score_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "film_band_9_5_to_9_9",
+            "film_band_9_0_to_9_4",
+            "film_band_8_5_to_8_9",
+            "film_band_8_0_to_8_4"
+          ],
+          "equals": "film_category_total"
+        },
+        {
+          "id": "film_9plus_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "film_band_9_5_to_9_9",
+            "film_band_9_0_to_9_4"
+          ],
+          "equals": "film_category_rated_9plus"
+        },
+        {
+          "id": "film_9plus_split",
+          "kind": "sum_equals",
+          "sum_of": [
+            "film_category_rated_9plus_documentary",
+            "film_category_rated_9plus_other"
+          ],
+          "equals": "film_category_rated_9plus"
+        }
+      ],
+      "notes": [
+        "Film category = tid IN (5..16); scores use the unmodified v_douban field.",
+        "The category includes documentaries, season records, specials and stage recordings. 392 is a category count, not a manually curated feature-film total.",
+        "The 40 feature-film examples on the source page are labelled examples, not a top-40 ranking.",
+        "The legacy 2026-12-07 figure of 2,633 includes delisted records and must not be used as the film 9.0+ count."
+      ]
+    },
+    {
+      "id": "documentary-category-2026-12-11",
+      "topic": "documentary_category",
+      "title": "Documentary category snapshot",
+      "snapshot_date": "2026-12-11",
+      "source_url": "https://www.db8plus.com/documentaries/",
+      "unit": "titles",
+      "metrics": {
+        "documentary_category_total": 607,
+        "doc_band_9_5_to_9_9": 54,
+        "doc_band_9_0_to_9_4": 143,
+        "doc_band_8_5_to_8_9": 214,
+        "doc_band_8_0_to_8_4": 196,
+        "documentary_category_rated_9plus": 197,
+        "doc_9plus_multi_episode_metadata": 148,
+        "doc_9plus_no_episode_count": 49
+      },
+      "checks": [
+        {
+          "id": "doc_score_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "doc_band_9_5_to_9_9",
+            "doc_band_9_0_to_9_4",
+            "doc_band_8_5_to_8_9",
+            "doc_band_8_0_to_8_4"
+          ],
+          "equals": "documentary_category_total"
+        },
+        {
+          "id": "doc_9plus_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "doc_band_9_5_to_9_9",
+            "doc_band_9_0_to_9_4"
+          ],
+          "equals": "documentary_category_rated_9plus"
+        },
+        {
+          "id": "doc_9plus_format_split",
+          "kind": "sum_equals",
+          "sum_of": [
+            "doc_9plus_multi_episode_metadata",
+            "doc_9plus_no_episode_count"
+          ],
+          "equals": "documentary_category_rated_9plus"
+        }
+      ],
+      "notes": [
+        "Documentary category = tid 12; scores use the unmodified v_douban field.",
+        "v_total > 1 is only a metadata signal (148 of the 197 records rated 9.0+); 49 records have no episode count. Neither is a manually verified single-film vs. series classification, and an empty episode count does not prove that a title is a feature film.",
+        "The source page shows two sets of 20 examples; they are not a top-40 list."
+      ]
+    },
+    {
+      "id": "korean-drama-category-2026-12-14",
+      "topic": "korean_drama_category",
+      "title": "Korean-drama category snapshot",
+      "snapshot_date": "2026-12-14",
+      "source_url": "https://www.db8plus.com/tv/korean/",
+      "unit": "titles",
+      "metrics": {
+        "site_titles_total": 11472,
+        "korean_category_total": 267,
+        "korean_band_9_5_to_9_9": 3,
+        "korean_band_9_0_to_9_4": 28,
+        "korean_band_8_5_to_8_9": 72,
+        "korean_band_8_0_to_8_4": 164,
+        "korean_rated_9plus": 31,
+        "korean_decade_2020_plus": 123,
+        "korean_decade_2010_2019": 112,
+        "korean_decade_2000_2009": 24,
+        "korean_decade_before_2000": 8,
+        "korean_year_2025": 16,
+        "korean_year_2025_rated_9plus": 1,
+        "korean_year_2026": 12,
+        "korean_year_2026_rated_9plus": 1,
+        "korean_region_south_korea": 265,
+        "korean_region_japan": 2,
+        "korean_season_marked": 20,
+        "korean_season_marked_rated_9plus": 2,
+        "korean_genre_drama": 191,
+        "korean_genre_drama_rated_9plus": 26,
+        "korean_genre_romance": 103,
+        "korean_genre_romance_rated_9plus": 6,
+        "korean_genre_comedy": 59,
+        "korean_genre_comedy_rated_9plus": 11,
+        "korean_genre_mystery": 38,
+        "korean_genre_mystery_rated_9plus": 5,
+        "korean_genre_crime": 35,
+        "korean_genre_crime_rated_9plus": 6,
+        "korean_genre_fantasy": 23,
+        "korean_genre_fantasy_rated_9plus": 1
+      },
+      "checks": [
+        {
+          "id": "korean_score_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "korean_band_9_5_to_9_9",
+            "korean_band_9_0_to_9_4",
+            "korean_band_8_5_to_8_9",
+            "korean_band_8_0_to_8_4"
+          ],
+          "equals": "korean_category_total"
+        },
+        {
+          "id": "korean_9plus_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "korean_band_9_5_to_9_9",
+            "korean_band_9_0_to_9_4"
+          ],
+          "equals": "korean_rated_9plus"
+        },
+        {
+          "id": "korean_decades",
+          "kind": "sum_equals",
+          "sum_of": [
+            "korean_decade_2020_plus",
+            "korean_decade_2010_2019",
+            "korean_decade_2000_2009",
+            "korean_decade_before_2000"
+          ],
+          "equals": "korean_category_total"
+        },
+        {
+          "id": "korean_regions",
+          "kind": "sum_equals",
+          "sum_of": [
+            "korean_region_south_korea",
+            "korean_region_japan"
+          ],
+          "equals": "korean_category_total"
+        },
+        {
+          "id": "korean_tags_bounded",
+          "kind": "bounded",
+          "metrics": [
+            "korean_season_marked",
+            "korean_season_marked_rated_9plus",
+            "korean_genre_drama",
+            "korean_genre_drama_rated_9plus",
+            "korean_genre_romance",
+            "korean_genre_romance_rated_9plus",
+            "korean_genre_comedy",
+            "korean_genre_comedy_rated_9plus",
+            "korean_genre_mystery",
+            "korean_genre_mystery_rated_9plus",
+            "korean_genre_crime",
+            "korean_genre_crime_rated_9plus",
+            "korean_genre_fantasy",
+            "korean_genre_fantasy_rated_9plus"
+          ],
+          "max": "korean_category_total"
+        }
+      ],
+      "notes": [
+        "Korean-drama category = tid 21; scores use the unmodified v_douban field.",
+        "Genre tags overlap and must not be summed; they are source metadata, not an editorial recommendation list.",
+        "Season-marked = the original title contains a season marker or the English title contains 'Season N'. This text rule is not a complete season audit; scores belong to individual records and are not transferred across seasons.",
+        "Two records in the category carry a Japan region label; they are kept as published (category label vs. region field).",
+        "The source page's ItemList de-duplicates to 46 items and is not a complete ranking."
+      ]
+    },
+    {
+      "id": "american-series-category-2026-12-15",
+      "topic": "american_series_category",
+      "title": "American-series category snapshot",
+      "snapshot_date": "2026-12-15",
+      "source_url": "https://www.db8plus.com/lists/american-series/",
+      "unit": "titles",
+      "metrics": {
+        "site_titles_total": 11475,
+        "american_category_total": 1905,
+        "american_band_9_5_to_9_9": 89,
+        "american_band_9_0_to_9_4": 482,
+        "american_band_8_5_to_8_9": 652,
+        "american_band_8_0_to_8_4": 682,
+        "american_rated_9plus": 571,
+        "american_decade_2020_plus": 464,
+        "american_decade_2010_2019": 937,
+        "american_decade_2000_2009": 370,
+        "american_decade_before_2000": 134,
+        "american_region_us_only": 1891,
+        "american_region_other_or_coproduction": 14,
+        "american_season_marked": 1788,
+        "american_season_marked_rated_9plus": 544,
+        "american_genre_scifi": 202,
+        "american_genre_scifi_rated_9plus": 40,
+        "american_genre_fantasy": 117,
+        "american_genre_fantasy_rated_9plus": 21,
+        "american_genre_scifi_or_fantasy": 302,
+        "american_genre_scifi_or_fantasy_rated_9plus": 57,
+        "american_genre_scifi_and_fantasy": 17,
+        "american_genre_comedy": 749,
+        "american_genre_comedy_rated_9plus": 269
+      },
+      "checks": [
+        {
+          "id": "american_score_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "american_band_9_5_to_9_9",
+            "american_band_9_0_to_9_4",
+            "american_band_8_5_to_8_9",
+            "american_band_8_0_to_8_4"
+          ],
+          "equals": "american_category_total"
+        },
+        {
+          "id": "american_9plus_bands",
+          "kind": "sum_equals",
+          "sum_of": [
+            "american_band_9_5_to_9_9",
+            "american_band_9_0_to_9_4"
+          ],
+          "equals": "american_rated_9plus"
+        },
+        {
+          "id": "american_decades",
+          "kind": "sum_equals",
+          "sum_of": [
+            "american_decade_2020_plus",
+            "american_decade_2010_2019",
+            "american_decade_2000_2009",
+            "american_decade_before_2000"
+          ],
+          "equals": "american_category_total"
+        },
+        {
+          "id": "american_regions",
+          "kind": "sum_equals",
+          "sum_of": [
+            "american_region_us_only",
+            "american_region_other_or_coproduction"
+          ],
+          "equals": "american_category_total"
+        },
+        {
+          "id": "american_scifi_fantasy_union",
+          "kind": "inclusion_exclusion",
+          "a": "american_genre_scifi",
+          "b": "american_genre_fantasy",
+          "intersection": "american_genre_scifi_and_fantasy",
+          "union": "american_genre_scifi_or_fantasy"
+        },
+        {
+          "id": "american_tags_bounded",
+          "kind": "bounded",
+          "metrics": [
+            "american_season_marked",
+            "american_season_marked_rated_9plus",
+            "american_genre_scifi_rated_9plus",
+            "american_genre_fantasy_rated_9plus",
+            "american_genre_scifi_or_fantasy_rated_9plus",
+            "american_genre_comedy_rated_9plus"
+          ],
+          "max": "american_category_total"
+        }
+      ],
+      "notes": [
+        "American-series category = tid 20; scores use the unmodified v_douban field.",
+        "The category includes 22 documentary-tagged records and many season records, so 1,905 is a category count, not a count of unique drama series.",
+        "Genre tags overlap. The sci-fi / fantasy union (302; 57 rated 9.0+) is reconciled for totals only; the 9.0+ intersection is not published.",
+        "Season-marked = the original title contains a season marker or the English title contains 'Season N' (1,788 records; 544 rated 9.0+). Not a complete season audit.",
+        "Counterattack Season 4 (index4574, 2013, UK, tid 23 overseas drama, score 8.6, 10 episodes) is outside the American category and is not part of the 1,905 count.",
+        "The source page's ItemList de-duplicates to 47 items and is not a complete ranking."
+      ]
+    },
+    {
+      "id": "site-baseline-2026-12-07",
+      "topic": "site_baseline",
+      "title": "Site baseline snapshot",
+      "snapshot_date": "2026-12-07",
+      "source_url": "https://www.db8plus.com/about.html",
+      "unit": "titles",
+      "metrics": {
+        "titles_total": 11459,
+        "films_total": 3258,
+        "tv_series_total": 4494,
+        "variety_shows_total": 522,
+        "anime_total": 3185,
+        "drama_features_total": 1697,
+        "american_series_total": 1903,
+        "documentary_total": 607,
+        "delisted_records_excluded": 435,
+        "rating_band_9plus_approx": 2633,
+        "rating_band_8_5_to_8_9_approx": 3778,
+        "rating_band_8_0_to_8_4_approx": 5483,
+        "region_us": 3641,
+        "region_japan": 2693,
+        "region_mainland_china": 1653,
+        "region_uk": 925,
+        "region_south_korea": 528,
+        "region_hong_kong": 413,
+        "region_france": 299,
+        "region_taiwan": 139,
+        "region_thailand": 128,
+        "region_canada": 93,
+        "titles_released_2020_or_later": 2776
+      },
+      "checks": [
+        {
+          "id": "baseline_categories",
+          "kind": "sum_equals",
+          "sum_of": [
+            "films_total",
+            "tv_series_total",
+            "variety_shows_total",
+            "anime_total"
+          ],
+          "equals": "titles_total"
+        },
+        {
+          "id": "baseline_region_top10_within_total",
+          "kind": "sum_lte",
+          "sum_of": [
+            "region_us",
+            "region_japan",
+            "region_mainland_china",
+            "region_uk",
+            "region_south_korea",
+            "region_hong_kong",
+            "region_france",
+            "region_taiwan",
+            "region_thailand",
+            "region_canada"
+          ],
+          "lte": "titles_total"
+        }
+      ],
+      "notes": [
+        "Baseline recorded 2026-12-07 after excluding 435 delisted (v_recycled = 1) records.",
+        "Rating-band figures in this baseline (*_approx) include delisted records and are approximate; they are not reconciled against titles_total and must not be used as a film 9.0+ count.",
+        "Region figures list the top 10 in-library regions only. Mainland China combines two source labels: 1,376 for 'mainland' plus 277 for 'mainland China'.",
+        "First release years span 1902 to 2026."
+      ]
+    },
+    {
+      "id": "chinese-cinema-features-2026-12-07",
+      "topic": "chinese_cinema_features",
+      "title": "Chinese-language feature films by region",
+      "snapshot_date": "2026-12-07",
+      "source_url": "https://www.db8plus.com/chinese-cinema-catalogue-data.html",
+      "unit": "films",
+      "metrics": {
+        "chinese_language_features_total": 477,
+        "chinese_language_features_mainland_china": 277,
+        "chinese_language_features_hong_kong": 146,
+        "chinese_language_features_taiwan": 54
+      },
+      "checks": [
+        {
+          "id": "chinese_features_regions",
+          "kind": "sum_equals",
+          "sum_of": [
+            "chinese_language_features_mainland_china",
+            "chinese_language_features_hong_kong",
+            "chinese_language_features_taiwan"
+          ],
+          "equals": "chinese_language_features_total"
+        }
+      ],
+      "notes": [
+        "Feature films only: TV series, variety shows, documentaries and opera films are excluded; region labels are normalised into mainland China, Hong Kong and Taiwan; release years 1930-2026.",
+        "Catalogue snapshot 2026-12-07; the source page was last updated 2026-12-10."
+      ]
+    }
+  ],
+  "title_records": [
+    {
+      "catalogue_id": "index3937",
+      "url": "https://www.db8plus.com/movie/index3937.html",
+      "english_title": "Mouse",
+      "original_title_zh_hans": "\u7aa5\u63a2",
+      "original_title_zh_hant": "\u7aba\u63a2",
+      "korean_title": "\ub9c8\uc6b0\uc2a4",
+      "korean_title_source": "tvN programme page http://program.tving.com/tvn/mouse, read 2026-12-18",
+      "release_year": 2021,
+      "region": "South Korea",
+      "category_id": 21,
+      "category": "Korean drama",
+      "douban_score": 8.7,
+      "episodes": 20,
+      "status": "Completed",
+      "director_field": "Choi Joon-bae",
+      "checked_at": "2026-12-18",
+      "notes": [
+        "Database director field records Choi Joon-bae only; the existing English synopsis also names Kang Cheol-woo as a director. The two sources are kept separate and not merged.",
+        "Korean title is attributed to tvN, not to the database original-title field."
+      ]
+    },
+    {
+      "catalogue_id": "index4673",
+      "url": "https://www.db8plus.com/movie/index4673.html",
+      "english_title": "Project Hail Mary",
+      "original_title_zh_hans": "\u633d\u6551\u8ba1\u5212",
+      "original_title_zh_hant": "\u633d\u6551\u8a08\u5283",
+      "release_year": 2026,
+      "region": "United States",
+      "category_id": 8,
+      "category": "Sci-fi film",
+      "douban_score": 8.6,
+      "runtime_minutes": 156,
+      "checked_at": "2026-12-18",
+      "notes": [
+        "Record verified on 2026-12-18; the page was not rewritten in that check.",
+        "External box-office or distribution statements in the existing synopsis are not part of this dataset."
+      ]
+    }
+  ]
+}
